@@ -235,7 +235,8 @@ export function PrivacyControls({
               {t.allow}
             </Button>
             <Button
-              className="w-full justify-center bg-surface text-sm font-semibold"
+              accent
+              className="w-full justify-center text-sm font-semibold"
               disabled={busy}
               onClick={() => void save(off)}
             >
