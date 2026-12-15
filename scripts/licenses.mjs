@@ -274,7 +274,7 @@ const overview =
 writeFileSync(
   "LICENSES.md",
   overview +
-    "\n## CI actions\n\nThese build-only actions are referenced, not bundled into the website. Both use MIT: [actions/checkout](https://github.com/actions/checkout/blob/d23441a48e516b6c34aea4fa41551a30e30af803/LICENSE) at `d23441a48e516b6c34aea4fa41551a30e30af803` and [actions/setup-node](https://github.com/actions/setup-node/blob/249970729cb0ef3589644e2896645e5dc5ba9c38/LICENSE) at `249970729cb0ef3589644e2896645e5dc5ba9c38`. Their upstream distributions retain their notices.\n",
+    "\n## CI actions\n\nThese build-only actions and tools are referenced or installed in CI and are not bundled into the website. Both actions use MIT: [actions/checkout](https://github.com/actions/checkout/blob/d23441a48e516b6c34aea4fa41551a30e30af803/LICENSE) at `d23441a48e516b6c34aea4fa41551a30e30af803` and [actions/setup-node](https://github.com/actions/setup-node/blob/249970729cb0ef3589644e2896645e5dc5ba9c38/LICENSE) at `249970729cb0ef3589644e2896645e5dc5ba9c38`. The Forgejo deployment workflow installs [lftp](https://lftp.yar.ru/) under GPL-3.0-or-later. Their upstream distributions retain their notices.\n",
 );
 const full = unique
   .map((n) => `${"=".repeat(72)}\n${n.name}\n${n.source}\n${"=".repeat(72)}\n${n.text}`)
