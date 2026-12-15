@@ -1,62 +1,29 @@
-# Deploy the static export over FTP after pushes to main.
-# Required Forgejo repository secrets:
-#   FTP_HOST, FTP_USERNAME, FTP_PASSWORD, FTP_REMOTE_DIR (the public document root for out/)
-# Optional repository variable:
-#   FTP_PORT (defaults to 21)
-name: Deploy
+# Deploy the static export over FTPS after pushes to main.
+# Required Forgejo repository secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+name: build-deploy
 
 on:
   push:
     branches: [main]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-concurrency:
-  group: deploy-ftp
-  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: docker
-    container:
-      image: node:24-bookworm
-    timeout-minutes: 20
     steps:
-      - uses: https://code.forgejo.org/actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0, MIT
+      - uses: https://github.com/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7, MIT
         with:
           persist-credentials: false
-      - name: Install FTP client
-        run: |
-          apt-get update
-          apt-get install -y --no-install-recommends lftp ca-certificates
-          rm -rf /var/lib/apt/lists/*
+      - uses: https://github.com/actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4, MIT
+        with:
+          node-version: 22
       - run: npm ci
-      - name: Build static export
-        run: npm run build
-        env:
-          NEXT_PUBLIC_SITE_URL: https://scoreboard.baranhq.com
-          NEXT_PUBLIC_INDEXABLE: "true"
-      - name: Upload out/ to FTP
-        env:
-          FTP_HOST: ${{ secrets.FTP_HOST }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_PORT: ${{ vars.FTP_PORT }}
-          FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
-        run: |
-          set -euo pipefail
-          : "${FTP_HOST:?Set the FTP_HOST repository secret}"
-          : "${FTP_USERNAME:?Set the FTP_USERNAME repository secret}"
-          : "${LFTP_PASSWORD:?Set the FTP_PASSWORD repository secret}"
-          : "${FTP_REMOTE_DIR:?Set the FTP_REMOTE_DIR repository secret}"
-          FTP_PORT="${FTP_PORT:-21}"
-          lftp -u "$FTP_USERNAME" --env-password -p "$FTP_PORT" "$FTP_HOST" <<EOF
-          set cmd:fail-exit yes
-          set ftp:ssl-allow yes
-          set ssl:verify-certificate yes
-          set ftp:list-options -a
-          mirror --reverse --delete --verbose --parallel=2 out/ "$FTP_REMOTE_DIR"
-          bye
-          EOF
+      - run: npm run build
+      - uses: https://github.com/SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5, MIT
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          local-dir: ./out/
+          server-dir: /
