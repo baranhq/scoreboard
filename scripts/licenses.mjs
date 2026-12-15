@@ -274,7 +274,7 @@ const overview =
 writeFileSync(
   "LICENSES.md",
   overview +
-    "\n## CI actions\n\nThese build-only actions and tools are referenced or installed in CI and are not bundled into the website. Both actions use MIT: [actions/checkout](https://github.com/actions/checkout/blob/d23441a48e516b6c34aea4fa41551a30e30af803/LICENSE) at `d23441a48e516b6c34aea4fa41551a30e30af803` and [actions/setup-node](https://github.com/actions/setup-node/blob/249970729cb0ef3589644e2896645e5dc5ba9c38/LICENSE) at `249970729cb0ef3589644e2896645e5dc5ba9c38`. The Forgejo deployment workflow installs [lftp](https://lftp.yar.ru/) under GPL-3.0-or-later. Their upstream distributions retain their notices.\n",
+    "\n## CI actions\n\nThese build-only actions are referenced in CI and are not bundled into the website. All use MIT: [actions/checkout](https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/LICENSE) at `3d3c42e5aac5ba805825da76410c181273ba90b1` (v7) and `d23441a48e516b6c34aea4fa41551a30e30af803` (v6), [actions/setup-node](https://github.com/actions/setup-node/blob/49933ea5288caeca8642d1e84afbd3f7d6820020/LICENSE) at `49933ea5288caeca8642d1e84afbd3f7d6820020` (v4) and `249970729cb0ef3589644e2896645e5dc5ba9c38` (v6), and [SamKirkland/FTP-Deploy-Action](https://github.com/SamKirkland/FTP-Deploy-Action/blob/8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65/LICENSE) at `8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65` (v4.3.5). Their upstream distributions retain their notices.\n",
 );
 const full = unique
   .map((n) => `${"=".repeat(72)}\n${n.name}\n${n.source}\n${"=".repeat(72)}\n${n.text}`)
